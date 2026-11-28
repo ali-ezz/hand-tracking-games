@@ -1,5 +1,3 @@
-# task_progress: 20%
-
 # Node
 node_modules/
 npm-debug.log*
@@ -38,5 +36,3 @@ coverage/
 # Thumbnails
 Thumbs.db
 
-# Misc
-.DS_Store

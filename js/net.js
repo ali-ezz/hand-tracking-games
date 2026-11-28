@@ -1,16 +1,4 @@
 /*
-task_progress: 2/7
-
-Checklist:
-- [x] Analyze requirements
-- [x] Set up necessary files (server/package.json)
-- [x] Implement main server (server/server.js)
-- [x] Implement client networking (js/net.js)  <- current
-- [ ] Implement room manager (rooms.js)  (basic manager is inlined in server)
-- [ ] Implement client UI hooks (js/ui.js)
-- [ ] Integrate leaderboard persistence and client fetch
-- [ ] Test locally and provide tunnel instructions
-
 Purpose:
 - Browser-side Socket.IO wrapper for rooms, presence, hand broadcast and leaderboard events.
 - Provides a small API used by client game code:

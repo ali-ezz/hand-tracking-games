@@ -1,22 +1,3 @@
- // task_progress: COMPLETED - multiplayer complex synchronization system implemented
- // - [x] Analyze requirements
- // - [x] Set up necessary files (index.html exists)
- // - [x] Implement MediaPipe Hands + camera integration
- // - [x] Implement fruit spawn, physics, and slicing detection
- // - [x] Implement menu, score, timer and leaderboard persistence
- // - [x] Add bombs that deduct points and make fruits/bombs slower & fewer
- // - [x] Add stronger hands.send guards, logging and recreate/backoff
- // - [x] Wire audio assets (in code; assets files to be placed in assets/)
- // - [x] Fix maze level progression synchronization for all users
- // - [x] Verify music gating behavior for admin and non-admin
- // - [x] Add multiplayer server-authoritative game state management
- // - [x] Implement peer object state synchronization
- // - [x] Add particle polish, sprite support and floating score popups
- // - [ ] Extensive playtesting and tuning (awaiting user feedback)
- // task_progress: leaders: dedupe same names (keep highest) + show placeholder implemented
- // task_progress_update:
- // - [x] Wire Paint toolbar controls and no-timer paint flow
- //
 // js/game.js — core game logic (modified to wire assets, popups, and robustness)
 // Loads via <script type="module" src="js/game.js"></script>
 
@@ -1612,31 +1593,25 @@ const useLogical = (window.__handNinja && typeof window.__handNinja.forceLogical
 */
 const ASSETS = (() => {
   const files = [
-    'https://ali-ezz.github.io/hand-traking-games/assets/bgm_maze_loop.mp3',
-    'https://ali-ezz.github.io/hand-traking-games/assets/bgm_paint_loop.mp3',
-    'https://ali-ezz.github.io/hand-traking-games/assets/bgm_runner_loop.mp3',
-    'https://ali-ezz.github.io/hand-traking-games/assets/bgm_shape_loop.mp3',
-    'https://ali-ezz.github.io/hand-traking-games/assets/bgm.mp3',
-    'https://ali-ezz.github.io/hand-traking-games/assets/bomb-frute.mp3',
-    'https://ali-ezz.github.io/hand-traking-games/assets/bomb.mp3',
-    'https://ali-ezz.github.io/hand-traking-games/assets/bomb.wav',
-    'https://ali-ezz.github.io/hand-traking-games/assets/boomb.mp3',
-    'https://ali-ezz.github.io/hand-traking-games/assets/sfx_clear.mp3',
-    'https://ali-ezz.github.io/hand-traking-games/assets/sfx_done.mp3',
-    'https://ali-ezz.github.io/hand-traking-games/assets/sfx_eraser.mp3',
-    'https://ali-ezz.github.io/hand-traking-games/assets/sfx_hit.mp3',
-    'https://ali-ezz.github.io/hand-traking-games/assets/sfx_jump.mp3',
-    'https://ali-ezz.github.io/hand-traking-games/assets/sfx_paint_stroke.mp3',
-    'https://ali-ezz.github.io/hand-traking-games/assets/sfx_point.mp3',
-    'https://ali-ezz.github.io/hand-traking-games/assets/sfx_pop_small.mp3',
-    'https://ali-ezz.github.io/hand-traking-games/assets/sfx_popup.mp3',
-    'https://ali-ezz.github.io/hand-traking-games/assets/sfx_segment_complete.mp3',
-    'https://ali-ezz.github.io/hand-traking-games/assets/sfx_shape_complete.mp3',
-    'https://ali-ezz.github.io/hand-traking-games/assets/sfx_wrong.mp3',
-    'https://ali-ezz.github.io/hand-traking-games/assets/slice-fruit.mp3',
-    'https://ali-ezz.github.io/hand-traking-games/assets/slice-frute.mp3',
-    'https://ali-ezz.github.io/hand-traking-games/assets/slice.mp3',
-    'https://ali-ezz.github.io/hand-traking-games/assets/slice.wav'
+    'assets/bgm_maze_loop.mp3',
+    'assets/bgm_paint_loop.mp3',
+    'assets/bgm_runner_loop.mp3',
+    'assets/bgm_shape_loop.mp3',
+    'assets/bgm.mp3',
+    'assets/bomb.mp3',
+    'assets/sfx_clear.mp3',
+    'assets/sfx_done.mp3',
+    'assets/sfx_eraser.mp3',
+    'assets/sfx_hit.mp3',
+    'assets/sfx_jump.mp3',
+    'assets/sfx_paint_stroke.mp3',
+    'assets/sfx_point.mp3',
+    'assets/sfx_pop_small.mp3',
+    'assets/sfx_popup.mp3',
+    'assets/sfx_segment_complete.mp3',
+    'assets/sfx_shape_complete.mp3',
+    'assets/sfx_wrong.mp3',
+    'assets/slice.mp3'
   ];
   const has = (p) => files.indexOf(p) !== -1;
   const pick = (candidates) => {
@@ -1645,40 +1620,34 @@ const ASSETS = (() => {
   };
 
     const sfx = {
-    point: pick(['https://ali-ezz.github.io/hand-traking-games/assets/sfx_point.mp3']),
-    popup: pick(['https://ali-ezz.github.io/hand-traking-games/assets/sfx_popup.mp3']),
-    segment_complete: pick(['https://ali-ezz.github.io/hand-traking-games/assets/sfx_segment_complete.mp3']),
-    shape_complete: pick(['https://ali-ezz.github.io/hand-traking-games/assets/sfx_shape_complete.mp3']),
-    wrong: pick(['https://ali-ezz.github.io/hand-traking-games/assets/sfx_wrong.mp3']),
-    pop_small: pick(['https://ali-ezz.github.io/hand-traking-games/assets/sfx_pop_small.mp3']),
-    clear: pick(['https://ali-ezz.github.io/hand-traking-games/assets/sfx_clear.mp3']),
-    done: pick(['https://ali-ezz.github.io/hand-traking-games/assets/sfx_done.mp3']),
-    eraser: pick(['https://ali-ezz.github.io/hand-traking-games/assets/sfx_eraser.mp3']),
-    hit: pick(['https://ali-ezz.github.io/hand-traking-games/assets/sfx_hit.mp3']),
-    jump: pick(['https://ali-ezz.github.io/hand-traking-games/assets/sfx_jump.mp3']),
-    paint_stroke: pick(['https://ali-ezz.github.io/hand-traking-games/assets/sfx_paint_stroke.mp3']),
+    point: pick(['assets/sfx_point.mp3']),
+    popup: pick(['assets/sfx_popup.mp3']),
+    segment_complete: pick(['assets/sfx_segment_complete.mp3']),
+    shape_complete: pick(['assets/sfx_shape_complete.mp3']),
+    wrong: pick(['assets/sfx_wrong.mp3']),
+    pop_small: pick(['assets/sfx_pop_small.mp3']),
+    clear: pick(['assets/sfx_clear.mp3']),
+    done: pick(['assets/sfx_done.mp3']),
+    eraser: pick(['assets/sfx_eraser.mp3']),
+    hit: pick(['assets/sfx_hit.mp3']),
+    jump: pick(['assets/sfx_jump.mp3']),
+    paint_stroke: pick(['assets/sfx_paint_stroke.mp3']),
     // slicing variants (map several possible filenames to the canonical 'slice' key)
     slice: pick([
-      'https://ali-ezz.github.io/hand-traking-games/assets/slice-frute.mp3',
-      'https://ali-ezz.github.io/hand-traking-games/assets/slice-fruit.mp3',
-      'https://ali-ezz.github.io/hand-traking-games/assets/slice.mp3',
-      'https://ali-ezz.github.io/hand-traking-games/assets/slice.wav'
+      'assets/slice.mp3'
     ]),
     // bomb variants
     bomb: pick([
-      'https://ali-ezz.github.io/hand-traking-games/assets/boomb.mp3',
-      'https://ali-ezz.github.io/hand-traking-games/assets/bomb-frute.mp3',
-      'https://ali-ezz.github.io/hand-traking-games/assets/bomb.mp3',
-      'https://ali-ezz.github.io/hand-traking-games/assets/bomb.wav'
+      'assets/bomb.mp3'
     ])
   };
 
   const bgmVariants = {
-    paint: pick(['https://ali-ezz.github.io/hand-traking-games/assets/bgm_paint_loop.mp3']),
-    shape: pick(['https://ali-ezz.github.io/hand-traking-games/assets/bgm_shape_loop.mp3']),
-    runner: pick(['https://ali-ezz.github.io/hand-traking-games/assets/bgm_runner_loop.mp3']),
-    maze: pick(['https://ali-ezz.github.io/hand-traking-games/assets/bgm_maze_loop.mp3']),
-    default: pick(['https://ali-ezz.github.io/hand-traking-games/assets/bgm.mp3'])
+    paint: pick(['assets/bgm_paint_loop.mp3']),
+    shape: pick(['assets/bgm_shape_loop.mp3']),
+    runner: pick(['assets/bgm_runner_loop.mp3']),
+    maze: pick(['assets/bgm_maze_loop.mp3']),
+    default: pick(['assets/bgm.mp3'])
   };
 
   return {
@@ -2266,22 +2235,22 @@ if (!window._SimpleAudio) {
 if (!window.__handNinja) window.__handNinja = {};
 if (!window.__handNinja._simpleAudio) {
   const fallbackMap = {
-    bgm: (ASSETS && ASSETS.bgm) ? ASSETS.bgm : 'https://ali-ezz.github.io/hand-traking-games/assets/bgm.mp3',
+    bgm: (ASSETS && ASSETS.bgm) ? ASSETS.bgm : 'assets/bgm.mp3',
     // prefer canonical semantic SFX detected above, fall back to common filenames
-    slice: (ASSETS && ASSETS.sfx && ASSETS.sfx.slice) ? ASSETS.sfx.slice : (ASSETS && ASSETS.slice) ? ASSETS.slice : 'https://ali-ezz.github.io/hand-traking-games/assets/slice-frute.mp3',
-    bomb: (ASSETS && ASSETS.sfx && ASSETS.sfx.bomb) ? ASSETS.sfx.bomb : (ASSETS && ASSETS.bomb) ? ASSETS.bomb : 'https://ali-ezz.github.io/hand-traking-games/assets/boomb.mp3',
-    point: (ASSETS && ASSETS.sfx && ASSETS.sfx.point) ? ASSETS.sfx.point : 'https://ali-ezz.github.io/hand-traking-games/assets/sfx_point.mp3',
+    slice: (ASSETS && ASSETS.sfx && ASSETS.sfx.slice) ? ASSETS.sfx.slice : (ASSETS && ASSETS.slice) ? ASSETS.slice : 'assets/slice.mp3',
+    bomb: (ASSETS && ASSETS.sfx && ASSETS.sfx.bomb) ? ASSETS.sfx.bomb : (ASSETS && ASSETS.bomb) ? ASSETS.bomb : 'assets/bomb.mp3',
+    point: (ASSETS && ASSETS.sfx && ASSETS.sfx.point) ? ASSETS.sfx.point : 'assets/sfx_point.mp3',
     popup: (ASSETS && ASSETS.sfx && ASSETS.sfx.popup) ? ASSETS.sfx.popup : null,
-    segment_complete: (ASSETS && ASSETS.sfx && ASSETS.sfx.segment_complete) ? ASSETS.sfx.segment_complete : 'https://ali-ezz.github.io/hand-traking-games/assets/sfx_segment_complete.mp3',
-    shape_complete: (ASSETS && ASSETS.sfx && ASSETS.sfx.shape_complete) ? ASSETS.sfx.shape_complete : 'https://ali-ezz.github.io/hand-traking-games/assets/sfx_shape_complete.mp3',
-    wrong: (ASSETS && ASSETS.sfx && ASSETS.sfx.wrong) ? ASSETS.sfx.wrong : 'https://ali-ezz.github.io/hand-traking-games/assets/sfx_wrong.mp3',
+    segment_complete: (ASSETS && ASSETS.sfx && ASSETS.sfx.segment_complete) ? ASSETS.sfx.segment_complete : 'assets/sfx_segment_complete.mp3',
+    shape_complete: (ASSETS && ASSETS.sfx && ASSETS.sfx.shape_complete) ? ASSETS.sfx.shape_complete : 'assets/sfx_shape_complete.mp3',
+    wrong: (ASSETS && ASSETS.sfx && ASSETS.sfx.wrong) ? ASSETS.sfx.wrong : 'assets/sfx_wrong.mp3',
     pop_small: (ASSETS && ASSETS.sfx && ASSETS.sfx.pop_small) ? ASSETS.sfx.pop_small : null,
-    clear: (ASSETS && ASSETS.sfx && ASSETS.sfx.clear) ? ASSETS.sfx.clear : 'https://ali-ezz.github.io/hand-traking-games/assets/sfx_clear.mp3',
-    done: (ASSETS && ASSETS.sfx && ASSETS.sfx.done) ? ASSETS.sfx.done : 'https://ali-ezz.github.io/hand-traking-games/assets/sfx_done.mp3',
-    eraser: (ASSETS && ASSETS.sfx && ASSETS.sfx.eraser) ? ASSETS.sfx.eraser : 'https://ali-ezz.github.io/hand-traking-games/assets/sfx_eraser.mp3',
-    paint_stroke: (ASSETS && ASSETS.sfx && ASSETS.sfx.paint_stroke) ? ASSETS.sfx.paint_stroke : 'https://ali-ezz.github.io/hand-traking-games/assets/sfx_paint_stroke.mp3',
-    jump: (ASSETS && ASSETS.sfx && ASSETS.sfx.jump) ? ASSETS.sfx.jump : 'https://ali-ezz.github.io/hand-traking-games/assets/sfx_jump.mp3',
-    hit: (ASSETS && ASSETS.sfx && ASSETS.sfx.hit) ? ASSETS.sfx.hit : 'https://ali-ezz.github.io/hand-traking-games/assets/sfx_hit.mp3'
+    clear: (ASSETS && ASSETS.sfx && ASSETS.sfx.clear) ? ASSETS.sfx.clear : 'assets/sfx_clear.mp3',
+    done: (ASSETS && ASSETS.sfx && ASSETS.sfx.done) ? ASSETS.sfx.done : 'assets/sfx_done.mp3',
+    eraser: (ASSETS && ASSETS.sfx && ASSETS.sfx.eraser) ? ASSETS.sfx.eraser : 'assets/sfx_eraser.mp3',
+    paint_stroke: (ASSETS && ASSETS.sfx && ASSETS.sfx.paint_stroke) ? ASSETS.sfx.paint_stroke : 'assets/sfx_paint_stroke.mp3',
+    jump: (ASSETS && ASSETS.sfx && ASSETS.sfx.jump) ? ASSETS.sfx.jump : 'assets/sfx_jump.mp3',
+    hit: (ASSETS && ASSETS.sfx && ASSETS.sfx.hit) ? ASSETS.sfx.hit : 'assets/sfx_hit.mp3'
   };
   window.__handNinja._simpleAudio = new window._SimpleAudio(fallbackMap);
   window.__handNinja._simpleAudio.initOnFirstInteraction();
@@ -2291,7 +2260,7 @@ if (!window.__handNinja._simpleAudio) {
    Behavior:
    - Attempts to load per-game assets (ASSETS.* which may point to assets/<gameId>/...)
    - Tries multiple filename patterns and extensions; includes specific candidate paths such as
-     assets/ninga-game-sounds/slice-frute.mp3 which some game folders may use.
+     assets/ninga-game-sounds/slice.mp3 which some game folders may use.
    - Loads fruit sprite URLs listed in ASSETS.fruitSprites (no server-side directory listing).
 */
 async function preloadAssets() {
@@ -2649,7 +2618,7 @@ function playSound(name) {
         // Route to musicController for preload only so playback is strictly gated to
         // authoritative game start (startGame / NET.game_begin) or an explicit server force.
         try {
-          const bgmUrl = (ASSETS && ASSETS.bgm) ? ASSETS.bgm : 'https://ali-ezz.github.io/hand-traking-games/assets/bgm.mp3';
+          const bgmUrl = (ASSETS && ASSETS.bgm) ? ASSETS.bgm : 'assets/bgm.mp3';
           const mc = window.__handNinja && window.__handNinja.musicController ? window.__handNinja.musicController : null;
           if (mc && typeof mc.preload === 'function') {
             // Preload for faster start later; do not call mc.start() here.
@@ -2717,8 +2686,8 @@ const AUDIO_INTENSITY_LEVELS = {
 
 // Audio layering system for "fat" sound
 const AUDIO_LAYERS = {
-  'slice': ['slice-frute.mp3', 'slice-fruit.mp3', 'slice.mp3', 'slice.wav'],
-  'bomb': ['boomb.mp3', 'bomb-frute.mp3', 'bomb.mp3', 'bomb.wav'],
+  'slice': ['slice.mp3'],
+  'bomb': ['bomb.mp3'],
   'hit': ['sfx_hit.mp3', 'sfx_pop_small.mp3'],
   'jump': ['sfx_jump.mp3', 'sfx_pop_small.mp3'],
   'paint_stroke': ['sfx_paint_stroke.mp3', 'sfx_pop_small.mp3'],
@@ -2833,8 +2802,8 @@ function playLayeredAudio(soundName, baseVolume = 1.0) {
     const delay = i * 25; // 25ms stagger between layers
     
     setTimeout(() => {
-      // Try to find the asset with 'https://ali-ezz.github.io/hand-traking-games/assets/' prefix
-      const assetPath = layerSound.startsWith('https://ali-ezz.github.io/hand-traking-games/assets/') ? layerSound : `https://ali-ezz.github.io/hand-traking-games/assets/${layerSound}`;
+      // Try to find the asset with 'assets/' prefix
+      const assetPath = layerSound.startsWith('assets/') ? layerSound : `assets/${layerSound}`;
       
       // Check if this specific asset exists in our ASSETS.sfx mapping
       let soundKey = soundName;
@@ -2915,12 +2884,12 @@ class FatResponsiveAudioEngine {
         // Layer multiple slice sounds for fat slicing audio
         layeredSounds: {
           slice: {
-            primary: ['slice-frute.mp3', 'slice-fruit.mp3', 'slice.mp3', 'slice.wav'],
+            primary: ['slice.mp3'],
             secondary: ['sfx_pop_small.mp3', 'sfx_hit.mp3'],
             intensity: { low: 1, medium: 2, high: 3, extreme: 4 }
           },
           bomb: {
-            primary: ['boomb.mp3', 'bomb-frute.mp3', 'bomb.mp3', 'bomb.wav'],
+            primary: ['bomb.mp3'],
             secondary: ['sfx_hit.mp3'],
             intensity: { low: 1, medium: 2, high: 2, extreme: 3 }
           },
@@ -2996,7 +2965,7 @@ class FatResponsiveAudioEngine {
           },
           hit: {
             primary: ['sfx_hit.mp3'],
-            secondary: ['boomb.mp3', 'sfx_pop_small.mp3'],
+            secondary: ['bomb.mp3', 'sfx_pop_small.mp3'],
             intensity: { low: 1, medium: 2, high: 2, extreme: 3 }
           },
           point: {
@@ -3197,7 +3166,7 @@ class FatResponsiveAudioEngine {
     const { volume = 1.0, pitch = 1.0, position = null } = options;
     
     // Get the full asset path
-    const assetPath = soundFile.startsWith('https://ali-ezz.github.io/hand-traking-games/assets/') ? soundFile : `https://ali-ezz.github.io/hand-traking-games/assets/${soundFile}`;
+    const assetPath = soundFile.startsWith('assets/') ? soundFile : `assets/${soundFile}`;
     
     // Find the sound key in our system
     let soundKey = null;
@@ -7004,68 +6973,68 @@ async function startGame() {
     // prefer per-game mapping to the shipped assets/ filenames
     if (currentGameId === 'ninja-fruit') {
       // use top-level ninja fruit assets present in /assets
-      ASSETS.bgm = 'https://ali-ezz.github.io/hand-traking-games/assets/bgm.mp3';
+      ASSETS.bgm = 'assets/bgm.mp3';
       // multiple slice variants exist; keep existing best-effort mapping while preserving global sfx map
-      ASSETS.slice = ASSETS.slice || 'https://ali-ezz.github.io/hand-traking-games/assets/slice-frute.mp3' || 'https://ali-ezz.github.io/hand-traking-games/assets/slice-fruit.mp3';
-      ASSETS.bomb = ASSETS.bomb || 'https://ali-ezz.github.io/hand-traking-games/assets/boomb.mp3';
+      ASSETS.slice = ASSETS.slice || 'assets/slice.mp3';
+      ASSETS.bomb = ASSETS.bomb || 'assets/bomb.mp3';
       ASSETS.sfx = Object.assign({}, ASSETS.sfx, {
-        slice: ASSETS.sfx.slice || 'https://ali-ezz.github.io/hand-traking-games/assets/slice-frute.mp3',
-        bomb: ASSETS.sfx.bomb || 'https://ali-ezz.github.io/hand-traking-games/assets/boomb.mp3',
-        point: ASSETS.sfx.point || 'https://ali-ezz.github.io/hand-traking-games/assets/sfx_point.mp3',
+        slice: ASSETS.sfx.slice || 'assets/slice.mp3',
+        bomb: ASSETS.sfx.bomb || 'assets/bomb.mp3',
+        point: ASSETS.sfx.point || 'assets/sfx_point.mp3',
         popup: ASSETS.sfx.popup || null
       });
     } else if (currentGameId === 'paint-air') {
       // paint-air: dedicated paint bgm and SFX from root assets
-      ASSETS.bgm = ASSETS.bgmVariants && ASSETS.bgmVariants.paint ? ASSETS.bgmVariants.paint : 'https://ali-ezz.github.io/hand-traking-games/assets/bgm_paint_loop.mp3';
+      ASSETS.bgm = ASSETS.bgmVariants && ASSETS.bgmVariants.paint ? ASSETS.bgmVariants.paint : 'assets/bgm_paint_loop.mp3';
       ASSETS.slice = null;
       ASSETS.bomb = null;
       ASSETS.sfx = Object.assign({}, ASSETS.sfx, {
-        clear: ASSETS.sfx.clear || 'https://ali-ezz.github.io/hand-traking-games/assets/sfx_clear.mp3',
-        done: ASSETS.sfx.done || 'https://ali-ezz.github.io/hand-traking-games/assets/sfx_done.mp3',
+        clear: ASSETS.sfx.clear || 'assets/sfx_clear.mp3',
+        done: ASSETS.sfx.done || 'assets/sfx_done.mp3',
         pop_small: ASSETS.sfx.pop_small || null,
-        paint_stroke: ASSETS.sfx.paint_stroke || 'https://ali-ezz.github.io/hand-traking-games/assets/sfx_paint_stroke.mp3'
+        paint_stroke: ASSETS.sfx.paint_stroke || 'assets/sfx_paint_stroke.mp3'
       });
     } else if (currentGameId === 'shape-trace') {
       // shape-trace: dedicated bgm + shape SFX
-      ASSETS.bgm = ASSETS.bgmVariants && ASSETS.bgmVariants.shape ? ASSETS.bgmVariants.shape : 'https://ali-ezz.github.io/hand-traking-games/assets/bgm_shape_loop.mp3';
+      ASSETS.bgm = ASSETS.bgmVariants && ASSETS.bgmVariants.shape ? ASSETS.bgmVariants.shape : 'assets/bgm_shape_loop.mp3';
       ASSETS.slice = null;
       ASSETS.bomb = null;
       ASSETS.sfx = Object.assign({}, ASSETS.sfx, {
-        point: ASSETS.sfx.point || 'https://ali-ezz.github.io/hand-traking-games/assets/sfx_point.mp3',
-        segment_complete: ASSETS.sfx.segment_complete || 'https://ali-ezz.github.io/hand-traking-games/assets/sfx_segment_complete.mp3',
-        shape_complete: ASSETS.sfx.shape_complete || 'https://ali-ezz.github.io/hand-traking-games/assets/sfx_shape_complete.mp3',
+        point: ASSETS.sfx.point || 'assets/sfx_point.mp3',
+        segment_complete: ASSETS.sfx.segment_complete || 'assets/sfx_segment_complete.mp3',
+        shape_complete: ASSETS.sfx.shape_complete || 'assets/sfx_shape_complete.mp3',
         popup: ASSETS.sfx.popup || null,
-        wrong: ASSETS.sfx.wrong || 'https://ali-ezz.github.io/hand-traking-games/assets/sfx_wrong.mp3'
+        wrong: ASSETS.sfx.wrong || 'assets/sfx_wrong.mp3'
       });
     } else if (currentGameId === 'runner-control') {
       // runner-control: runner bgm and gameplay SFX
-      ASSETS.bgm = ASSETS.bgmVariants && ASSETS.bgmVariants.runner ? ASSETS.bgmVariants.runner : 'https://ali-ezz.github.io/hand-traking-games/assets/bgm_runner_loop.mp3';
+      ASSETS.bgm = ASSETS.bgmVariants && ASSETS.bgmVariants.runner ? ASSETS.bgmVariants.runner : 'assets/bgm_runner_loop.mp3';
       ASSETS.slice = null;
       ASSETS.bomb = null;
       ASSETS.sfx = Object.assign({}, ASSETS.sfx, {
-        point: ASSETS.sfx.point || 'https://ali-ezz.github.io/hand-traking-games/assets/sfx_point.mp3',
-        bomb: ASSETS.sfx.bomb || 'https://ali-ezz.github.io/hand-traking-games/assets/sfx_hit.mp3',
+        point: ASSETS.sfx.point || 'assets/sfx_point.mp3',
+        bomb: ASSETS.sfx.bomb || 'assets/sfx_hit.mp3',
         popup: ASSETS.sfx.popup || null,
-        jump: ASSETS.sfx.jump || 'https://ali-ezz.github.io/hand-traking-games/assets/sfx_jump.mp3'
+        jump: ASSETS.sfx.jump || 'assets/sfx_jump.mp3'
       });
     } else if (currentGameId === 'maze-mini') {
       // maze-mini: maze bgm and feedback SFX
-      ASSETS.bgm = ASSETS.bgmVariants && ASSETS.bgmVariants.maze ? ASSETS.bgmVariants.maze : 'https://ali-ezz.github.io/hand-traking-games/assets/bgm_maze_loop.mp3';
+      ASSETS.bgm = ASSETS.bgmVariants && ASSETS.bgmVariants.maze ? ASSETS.bgmVariants.maze : 'assets/bgm_maze_loop.mp3';
       ASSETS.slice = null;
       ASSETS.bomb = null;
       ASSETS.sfx = Object.assign({}, ASSETS.sfx, {
-        point: ASSETS.sfx.point || 'https://ali-ezz.github.io/hand-traking-games/assets/sfx_point.mp3',
-        segment_complete: ASSETS.sfx.segment_complete || 'https://ali-ezz.github.io/hand-traking-games/assets/sfx_segment_complete.mp3',
-        wrong: ASSETS.sfx.wrong || 'https://ali-ezz.github.io/hand-traking-games/assets/sfx_wrong.mp3',
+        point: ASSETS.sfx.point || 'assets/sfx_point.mp3',
+        segment_complete: ASSETS.sfx.segment_complete || 'assets/sfx_segment_complete.mp3',
+        wrong: ASSETS.sfx.wrong || 'assets/sfx_wrong.mp3',
         popup: ASSETS.sfx.popup || null
       });
     } else {
       // fallback: try top-level files using the conventional names while preserving the global sfx map
-      ASSETS.bgm = ASSETS.bgm || `https://ali-ezz.github.io/hand-traking-games/assets/bgm.mp3`;
-      ASSETS.slice = ASSETS.slice || `https://ali-ezz.github.io/hand-traking-games/assets/slice.mp3`;
-      ASSETS.bomb = ASSETS.bomb || `https://ali-ezz.github.io/hand-traking-games/assets/bomb.mp3`;
+      ASSETS.bgm = ASSETS.bgm || `assets/bgm.mp3`;
+      ASSETS.slice = ASSETS.slice || `assets/slice.mp3`;
+      ASSETS.bomb = ASSETS.bomb || `assets/bomb.mp3`;
       ASSETS.sfx = Object.assign({}, ASSETS.sfx, {
-        point: ASSETS.sfx.point || 'https://ali-ezz.github.io/hand-traking-games/assets/sfx_point.mp3',
+        point: ASSETS.sfx.point || 'assets/sfx_point.mp3',
         popup: ASSETS.sfx.popup || null
       });
     }
@@ -7770,12 +7739,12 @@ function updateGameBGM(newGameId, { force = false } = {}) {
   console.log(`updateGameBGM -> ${newGameId} (force=${!!force})`);
   // Map game id to asset URL
   let newBgm = null;
-  if (newGameId === 'ninja-fruit') newBgm = 'https://ali-ezz.github.io/hand-traking-games/assets/bgm.mp3';
-  else if (newGameId === 'paint-air') newBgm = 'https://ali-ezz.github.io/hand-traking-games/assets/bgm_paint_loop.mp3';
-  else if (newGameId === 'shape-trace') newBgm = 'https://ali-ezz.github.io/hand-traking-games/assets/bgm_shape_loop.mp3';
-  else if (newGameId === 'runner-control') newBgm = 'https://ali-ezz.github.io/hand-traking-games/assets/bgm_runner_loop.mp3';
-  else if (newGameId === 'maze-mini') newBgm = 'https://ali-ezz.github.io/hand-traking-games/assets/bgm_maze_loop.mp3';
-  else newBgm = 'https://ali-ezz.github.io/hand-traking-games/assets/bgm.mp3';
+  if (newGameId === 'ninja-fruit') newBgm = 'assets/bgm.mp3';
+  else if (newGameId === 'paint-air') newBgm = 'assets/bgm_paint_loop.mp3';
+  else if (newGameId === 'shape-trace') newBgm = 'assets/bgm_shape_loop.mp3';
+  else if (newGameId === 'runner-control') newBgm = 'assets/bgm_runner_loop.mp3';
+  else if (newGameId === 'maze-mini') newBgm = 'assets/bgm_maze_loop.mp3';
+  else newBgm = 'assets/bgm.mp3';
 
   ASSETS.bgm = newBgm;
   try { if (window.__handNinja && window.__handNinja._simpleAudio) window.__handNinja._simpleAudio.map.bgm = newBgm; } catch(e){}

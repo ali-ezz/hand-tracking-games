@@ -1,15 +1,4 @@
 /*
-task_progress: 3/7
-
-Checklist:
-- [x] Analyze requirements
-- [x] Set up necessary files (server/package.json)
-- [x] [x] Implement main server (server/server.js)
-- [x] Implement client networking (js/net.js)
-- [x] Implement client UI hooks (js/ui.js)  <- current
-- [ ] Integrate leaderboard persistence and client fetch
-- [ ] Test locally and provide tunnel instructions
-
 Purpose:
 - Inject a compact "Rooms" panel into the page:
   - Minimized header, toggles open

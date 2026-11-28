@@ -1,70 +1,119 @@
 # Hand Tracking Games
 
-Browser-based hand-tracking mini-games built with MediaPipe Hands, vanilla JavaScript, and HTML5 canvas.
+Five browser games that you control with your hand in front of a webcam, built with MediaPipe Hands, plain JavaScript and the HTML5 canvas.
 
-[![License](https://img.shields.io/github/license/ali-ezz/hand-tracking-games)](LICENSE) [![Top language](https://img.shields.io/github/languages/top/ali-ezz/hand-tracking-games)](https://github.com/ali-ezz/hand-tracking-games) [![Issues](https://img.shields.io/github/issues/ali-ezz/hand-tracking-games)](https://github.com/ali-ezz/hand-tracking-games/issues)
+**Play:** https://ali-ezz.github.io/hand-tracking-games/ (single player; multiplayer needs the local Node server, see below)
 
-## Overview
+![Start menu with a player name field, game selector, game length, Play and Leaderboard buttons, and the Rooms panel](docs/images/menu.png)
 
-This project delivers browser games controlled by hand movement using the webcam and MediaPipe Hands. It is designed for local demo use, rapid customization, and browser-based interaction without a build step.
+## What it does
 
-## Quick start
-
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/ali-ezz/hand-tracking-games.git
-   cd hand-tracking-games
-   ```
-2. Start a local server from the project root:
-   ```bash
-   python3 -m http.server 8000
-   ```
-3. Open the browser at:
-   ```text
-   http://localhost:8000
-   ```
-4. Allow camera access, enter a player name, choose a game, and play.
+The page reads the webcam, finds your hand landmarks in the browser with MediaPipe Hands, and uses them as the game input. In the menu the title is "Hand Ninja": enter a name, pick a game and a game length, then allow camera access.
 
 ## Features
 
-- Hand-tracking input powered by MediaPipe Hands via CDN
-- Multiple mini-games: fruit slicing, maze navigation, air painting, runner control, and shape tracing
-- Persistent local leaderboard per game using `localStorage`
-- Responsive canvas rendering with device pixel ratio scaling
-- Minimal dependency footprint for easy local hosting and customization
+| Game | What you do |
+| --- | --- |
+| Ninja Fruit | Slice fruits with your hand and avoid bombs |
+| Maze | Guide the player to a highlighted exit |
+| Paint | Draw with your index finger; colour, brush size, eraser and clear tools |
+| Flappy | Move your finger to control the avatar and stay alive |
+| Shape Trace | Trace the outline of a shape to fill it |
 
-## Usage examples
+- Leaderboard for each game, stored in the browser (`localStorage`)
+- Music and sound effects, with a music switch
+- Multiplayer rooms (with the Node server): public or private rooms, join by ID, the room admin starts the game for everyone
 
-- Play the Ninja Fruit game by moving your index finger to slice fruits and avoid bombs.
-- Use the Maze mode to guide the player through a small maze with your fingertip.
-- Create drawings in Paint Air with real-time hand motion and color controls.
-- Control vertical movement in Runner mode using hand position.
-- Trace shapes and fill coverage to score in Shape Trace.
+## How it works
 
-## Project layout
+```mermaid
+flowchart LR
+  A[Webcam] --> B[MediaPipe Hands]
+  B --> C[js/game.js]
+  C --> D[Canvas]
+  C --> E[localStorage leaderboard]
+  C <--> F[js/net.js]
+  F <-->|Socket.IO| G[server/server.js]
+  G --> H[server/leaderboard.json]
+```
 
-- `index.html` — entry page, UI, menus, and leaderboard modal
-- `js/game.js` — core engine, MediaPipe integration, game modes, scoring, and localStorage
-- `js/ui.js` — UI behavior and menu interactions
-- `js/net.js` — network/leaderboard helpers (if used)
-- `assets/` — optional audio, sprites, and game assets
-- `server/` — backend metadata or leaderboard storage utilities
-- `LICENSE` — repository license
-- `CONTRIBUTING.md` — contribution guidelines
-- `CODE_OF_CONDUCT.md` — community standards
-- `SECURITY.md` — vulnerability reporting guidance
-- `.github/ISSUE_TEMPLATE/` — issue intake templates
-- `.github/PULL_REQUEST_TEMPLATE.md` — PR guidance
-- `CODEOWNERS` — maintainers and review owners
+The right-hand part (`Socket.IO` and the server) is used only when the page is served by `server/server.js`. MediaPipe is loaded from the jsDelivr CDN, so an internet connection is needed. There is no build step.
 
-## Development
+## Setup and run
 
-If you want to customize or add a new game mode, start by modifying `js/game.js` and adding new mode logic around the existing hand-tracking result handlers.
+```bash
+git clone https://github.com/ali-ezz/hand-tracking-games.git
+cd hand-tracking-games
+```
 
-## Contribution
+### Single player
 
-Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening issues or pull requests.
+```bash
+python3 -m http.server 8000
+```
+
+Open http://localhost:8000.
+
+### Multiplayer
+
+You need Node.js 20.19 or newer, or 22.12 or newer.
+
+```bash
+cd server
+npm install
+npm start
+```
+
+Open http://localhost:3000. The server (Express and Socket.IO) serves the game, runs the rooms and keeps a shared leaderboard in `server/leaderboard.json`. Set `PORT` to use another port. To try it on one computer, open the address in two browser windows and join the same room.
+
+Multiplayer does not work on GitHub Pages or any other static host. The Rooms panel there shows "disconnected".
+
+### Playing from another computer
+
+Browsers allow camera access only on `localhost` or over HTTPS, so remote players need an HTTPS address, for example from an ngrok tunnel. `proxy.js` is a small optional helper that adds the header which skips ngrok's warning page. With the server running, from the project root:
+
+```bash
+node proxy.js
+```
+
+```bash
+ngrok http 8080
+```
+
+## What was checked, and what is not verified
+
+Checked in headless Chrome:
+
+- The start menu loads.
+- With the Node server running locally, two pages connected, created and joined a room, and both received the game start event.
+
+Not verified: hand tracking and gameplay with a real webcam, sound output, score updates during a multiplayer game, play over ngrok, and mobile browsers. The project has no automated tests.
+
+## Limitations
+
+- The server has no authentication: anyone who can reach it can join public rooms and post any score. It accepts requests from any origin and serves the whole project folder. Do not leave it exposed to the internet.
+- Room state is held in memory and is lost when the server restarts.
+- `js/game.js` is one large file.
+- `js/audio.js` and `js/audio-simple.js` are not loaded by `index.html`.
+
+## Project structure
+
+```text
+index.html          page, menu and leaderboard window
+js/game.js          game modes, hand tracking, sound, scoring
+js/ui.js            Rooms panel
+js/net.js           Socket.IO client
+js/audio*.js        audio helpers, not loaded by the page
+assets/             music and sound effects
+server/             multiplayer and leaderboard server
+proxy.js            optional ngrok helper
+docs/images/        screenshot
+```
+
+## Audio credits
+
+The sources and licenses of the audio files are not documented. The only hint found is in the tags of `assets/bgm.mp3`, which name SoundHelix as the artist. The MIT license of this repository should not be assumed to cover the audio. Several sound effect names point to identical audio.
 
 ## License
 
-This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
+[MIT](LICENSE)

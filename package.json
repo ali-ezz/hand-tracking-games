@@ -8,8 +8,5 @@
   },
   "dependencies": {
     "socket.io-client": "^4.8.1"
-  },
-  "devDependencies": {
-    "puppeteer": "^24.19.0"
   }
 }
